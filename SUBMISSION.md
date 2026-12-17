@@ -3,8 +3,9 @@
 Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 — Category 3 (Event Mini Game)
 Deadline: Jan 12, 2027, 11:00 am PT (Beijing Jan 13, 2027 03:00)
 
-> Status 2026-12-17: draft ready, public repo + Pages live. Blocked on: demo video
-> and real JetBrains/Junie usage record (TODOs below). Do not submit until filled.
+> Status 2026-12-17: draft ready, public repo + Pages live, demo video uploaded
+> (https://youtu.be/LD6vAt8Q9DQ). Blocked on: real JetBrains/Junie usage record
+> (TODOs below). Do not submit until filled.
 > Note: earlier draft claimed WebStorm/Junie use — removed, not verified.
 
 ## Project name
@@ -82,4 +83,4 @@ https://jamorantai.github.io/sky-defender-booth-rush/
 Repo: https://github.com/JamorantAi/sky-defender-booth-rush
 
 ## Video
-TODO YouTube demo link ≤3 min (script in video-script.md)
+https://youtu.be/LD6vAt8Q9DQ (72s, public, verified playable 2026-12-17)

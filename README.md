@@ -18,9 +18,13 @@ Open `index.html` in any browser (or serve the folder: `python3 -m http.server`)
 ## Test
 `node test.mjs` → `SELFTEST OK` (scoring, combo multiplier, lives, difficulty ramp, ranks, simulated run).
 
+## Play
+Live demo: https://jamorantai.github.io/sky-defender-booth-rush/
+
 ## JetBrains tools used
-Built/developed with JetBrains IDE (WebStorm) + AI Assistant/Junie workflow — see `AI-WORKFLOW.md`.
-> Honest note for submission: fill in the exact IDE + Junie/AI usage actually performed before submitting; do not claim usage that did not happen.
+TODO — no verified JetBrains IDE / Junie session record yet; fill in the exact
+IDE + Junie/AI usage actually performed before submitting (see `AI-WORKFLOW.md`).
+Do not claim usage that did not happen.
 
 ## Files
 - `index.html` — game (canvas, keyboard + touch)
@@ -31,11 +35,8 @@ Built/developed with JetBrains IDE (WebStorm) + AI Assistant/Junie workflow — 
 - `LICENSE` — MIT
 
 ## Next before submitting
-1. Publish public GitHub repo (JamorantAi) + GitHub Pages demo link
+1. ~~Publish public GitHub repo + GitHub Pages demo link~~ DONE 2026-12-16 (repo + Pages live, see Play above)
 2. Record ≤3 min demo video (YouTube, public) — script ready in `VIDEO-SCRIPT.md` (2026-12-15)
 3. Optional polish: sound, Cloud9-blue theme pass — original assets only, no team logos/IP (booth leaderboard localStorage top-10 done 2026-12-15)
 4. Submit on Devpost before deadline
-- Share line also reports golden-shard rate (`goldenRate`, % of catches) and glitch dodge rate (`dodgeRate`, dodged vs all glitches met).
-- Share line also reports scoring pace (`pointsPerMinute`, pts/min of survived time) miss rate (`missRate`, % of shard attempts missed), regular-shard share (`shardRate`), dodge pace (`dodgesPerMinute`, dodges/min of survived time), miss pace (`missesPerMinute`, misses/min of survived time), golden pace (`goldenPerMinute`, golden/min of survived time), regular pace (`regularPerMinute`, regular/min of survived time), and attempt pace (`attemptsPerMinute`, attempts/min of survived time).
-- Share line also reports glitch-hit pace (`hitsPerMinute`, hits/min of survived time).
-- Share line also reports best-combo pace (`comboPerMinute`, best streak/min of survived time).
+- The copyable share line also includes a compact skill readout (rates, per-minute/per-second pace, per-attempt and per-combo ratios) computed in `logic.js`.

@@ -22,9 +22,13 @@ Open `index.html` in any browser (or serve the folder: `python3 -m http.server`)
 Live demo: https://jamorantai.github.io/sky-defender-booth-rush/
 
 ## JetBrains tools used
-TODO — no verified JetBrains IDE / Junie session record yet; fill in the exact
-IDE + Junie/AI usage actually performed before submitting (see `AI-WORKFLOW.md`).
-Do not claim usage that did not happen.
+**JetBrains Junie CLI 26.12.2** (real session 2026-12-17): Junie reviewed
+`logic.js`/`test.mjs` for unattended-booth edge cases, fixed
+`catchItem`/`missItem` accepting inherited-property and non-string item
+types (`constructor`/`toString`/`__proto__`/`null`/`Symbol`) that could
+corrupt state, added invalid-input and after-game-over regression tests,
+and verified `node test.mjs` (3210 Sky Legend, SELFTEST/ROBUSTNESS OK).
+Full prompt, diff summary and keep/reject record: `AI-WORKFLOW.md`.
 
 ## Files
 - `index.html` — game (canvas, keyboard + touch)
@@ -36,7 +40,7 @@ Do not claim usage that did not happen.
 
 ## Next before submitting
 1. ~~Publish public GitHub repo + GitHub Pages demo link~~ DONE 2026-12-16 (repo + Pages live, see Play above)
-2. Record ≤3 min demo video (YouTube, public) — script ready in `VIDEO-SCRIPT.md` (2026-12-15)
+2. ~~Record ≤3 min demo video~~ DONE 2026-12-17 https://youtu.be/LD6vAt8Q9DQ (72s, public)
 3. Optional polish: sound, Cloud9-blue theme pass — original assets only, no team logos/IP (booth leaderboard localStorage top-10 done 2026-12-15)
-4. Submit on Devpost before deadline
+4. Submit on Devpost before deadline (Junie record done 2026-12-17, see AI-WORKFLOW.md)
 - The copyable share line also includes a compact skill readout (rates, per-minute/per-second pace, per-attempt and per-combo ratios) computed in `logic.js`.

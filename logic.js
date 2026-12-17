@@ -17,7 +17,7 @@ export function multiplier(combo) {
 }
 
 export function catchItem(state, type) {
-  if (state.over || !TYPES[type]) return state; // ignore unknown item types
+  if (state.over || typeof type !== 'string' || !Object.prototype.hasOwnProperty.call(TYPES, type)) return state; // ignore unknown item types
   if (type === 'glitch') {
     state.score = Math.max(0, state.score + TYPES.glitch.score);
     state.combo = 0; state.lives -= 1;
@@ -33,7 +33,7 @@ export function catchItem(state, type) {
 }
 
 export function missItem(state, type) {
-  if (state.over || !TYPES[type]) return state;
+  if (state.over || typeof type !== 'string' || !Object.prototype.hasOwnProperty.call(TYPES, type)) return state;
   if (type === 'glitch') { state.dodged += 1; return state; } // dodging glitch is good, count it
   state.missed += 1; state.combo = 0;
   return state;

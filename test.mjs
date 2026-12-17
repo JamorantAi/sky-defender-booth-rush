@@ -13,6 +13,12 @@ catchItem(s,'shard'); missItem(s,'shard'); assert.equal(s.combo,0); assert.equal
 s.score=10; catchItem(s,'glitch'); assert.equal(s.score,0,'score floor 0');
 catchItem(s,'glitch'); assert.equal(s.over,true,'3 glitches = game over');
 let t=createState(); tick(t,61); assert.equal(t.over,true); assert.equal(t.timeLeft,0);
+for (const state of [s,t]) {
+  const final={...state};
+  for (const type of ['shard','golden','glitch','constructor']) { catchItem(state,type); missItem(state,type); }
+  tick(state,1);
+  assert.deepEqual(state,final,'events after game over do not change state');
+}
 assert.ok(spawnInterval(60)>spawnInterval(0),'difficulty ramp');
 assert.ok(glitchChance(0)>glitchChance(60));
 assert.equal(pickType(0.01,60),'glitch'); assert.equal(pickType(0.99,60),'golden'); assert.equal(pickType(0.5,60),'shard');
@@ -103,6 +109,14 @@ assert.ok(shareText({score:800,bestCombo:12,caught:20,timeLeft:20}).includes('0.
 // Robustness: unknown types / bad dt / out-of-range timeLeft must not corrupt state
 let r=createState(); catchItem(r,'bogus'); missItem(r,'bogus');
 assert.equal(r.score,0); assert.equal(r.caught,0); assert.equal(r.missed,0);
+for (const type of ['constructor','toString','__proto__',null,undefined,123,Symbol('shard'),['shard'],{}]) {
+  for (const handle of [catchItem,missItem]) {
+    const state=createState(); catchItem(state,'shard');
+    const before={...state};
+    assert.equal(handle(state,type),state,'invalid item returns the original state');
+    assert.deepEqual(state,before,`invalid item ${String(type)} must not change state`);
+  }
+}
 tick(r,-5); assert.equal(r.timeLeft,60,'negative dt does not rewind');
 tick(r,NaN); assert.equal(r.timeLeft,60,'NaN dt ignored');
 assert.equal(spawnInterval(999),spawnInterval(60)); assert.equal(spawnInterval(-9),spawnInterval(0));
